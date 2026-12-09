@@ -2,11 +2,10 @@
 # More documentation for the advisories section can be found here:
 # https://embarkstudios.github.io/cargo-deny/checks/advisories/cfg.html
 [advisories]
-vulnerability = "deny"
-unmaintained = "warn"
-unsound = "warn"
+# The workflow keeps vulnerabilities as errors and informational advisories as warnings.
+unmaintained = "all"
+unsound = "all"
 yanked = "warn"
-notice = "warn"
 
 # This section is considered when running `cargo deny check bans`.
 # More documentation about the 'bans' section can be found here:
@@ -32,7 +31,7 @@ skip = []
 skip-tree = []
 
 [licenses]
-unlicensed = "deny"
+# The workflow explicitly rejects unlicensed crates.
 confidence-threshold = 0.9
 # copyleft = "deny"
 
